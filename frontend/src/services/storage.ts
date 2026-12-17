@@ -1,0 +1,21 @@
+const PREFIX = 'uniresolve:';
+
+export function readStore<T>(key: string, fallback: T): T {
+  try {
+    const raw = localStorage.getItem(PREFIX + key);
+    if (raw === null) return fallback;
+    return JSON.parse(raw) as T;
+  } catch {
+    return fallback;
+  }
+}
+
+export function writeStore<T>(key: string, value: T): void {
+  localStorage.setItem(PREFIX + key, JSON.stringify(value));
+}
+
+export function clearStore(): void {
+  Object.keys(localStorage)
+    .filter((k) => k.startsWith(PREFIX))
+    .forEach((k) => localStorage.removeItem(k));
+}

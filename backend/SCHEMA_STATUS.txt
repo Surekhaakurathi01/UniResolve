@@ -1,0 +1,3 @@
+This package contains a proposed SQLAlchemy schema for the UniResolve domain.
+It is NOT confirmed to be identical to the shared Railway schema. Obtain schema.sql
+from the database owner before applying this model to the shared Railway database.
